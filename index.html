@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototipo Mini‑App Financiera</title>
+  <!-- Import Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hero section -->
+  <section id="hero">
+    <div class="left">
+      <h1>Educación financiera,<br />En comunidad</h1>
+      <p class="subtitle">Analiza el rendimiento de tus acciones favoritas y proyecta su crecimiento con interés compuesto.</p>
+    </div>
+    <div class="right">
+      <img src="log.png" alt="Logo de Club de Finanzas" class="logo" />
+    </div>
+  </section>
+
+  <!-- Calculator section -->
+  <section id="calculator">
+    <h2>Calculadora de Interés Compuesto</h2>
+    <form id="calc-form">
+      <div class="form-group">
+        <label for="ticker">Ticker de la acción</label>
+        <input type="text" id="ticker" name="ticker" placeholder="Ej: AAPL" list="tickers" required />
+        <datalist id="tickers">
+          <!-- Tickers de las 100 empresas más conocidas -->
+          <option value="AAPL">Apple Inc.</option>
+          <option value="MSFT">Microsoft</option>
+          <option value="GOOG">Alphabet Inc. (Google)</option>
+          <option value="AMZN">Amazon</option>
+          <option value="TSLA">Tesla</option>
+          <option value="FB">Facebook</option>
+          <option value="NVDA">NVIDIA</option>
+          <option value="DIS">Walt Disney</option>
+          <option value="BA">Boeing</option>
+          <option value="GS">Goldman Sachs</option>
+          <option value="WMT">Walmart</option>
+          <option value="JPM">JPMorgan Chase</option>
+          <option value="V">Visa</option>
+          <option value="MA">Mastercard</option>
+          <option value="IBM">IBM</option>
+          <option value="VZ">Verizon</option>
+          <option value="NFLX">Netflix</option>
+          <option value="PYPL">PayPal</option>
+          <option value="INTC">Intel</option>
+          <option value="XOM">ExxonMobil</option>
+          <option value="PFE">Pfizer</option>
+          <option value="PEP">PepsiCo</option>
+          <option value="KO">Coca-Cola</option>
+          <option value="MCD">McDonald's</option>
+          <option value="COST">Costco</option>
+          <option value="CVX">Chevron</option>
+          <option value="BMY">Bristol-Myers Squibb</option>
+          <option value="MDT">Medtronic</option>
+          <option value="JNJ">Johnson & Johnson</option>
+          <option value="T">AT&T</option>
+          <option value="UNH">UnitedHealth Group</option>
+          <option value="HD">Home Depot</option>
+          <option value="LMT">Lockheed Martin</option>
+          <option value="RTX">Raytheon Technologies</option>
+          <option value="GS">Goldman Sachs</option>
+          <option value="AXP">American Express</option>
+          <option value="WFC">Wells Fargo</option>
+          <option value="CVS">CVS Health</option>
+          <option value="GM">General Motors</option>
+          <option value="BA">Boeing</option>
+          <option value="DIS">Walt Disney</option>
+          <option value="F">Ford</option>
+          <option value="SQ">Square</option>
+          <option value="CSCO">Cisco</option>
+          <option value="ORCL">Oracle</option>
+          <option value="AMD">AMD</option>
+          <!-- Agregar más tickers según sea necesario -->
+        </datalist>
+      </div>
+      <div class="form-group">
+        <label for="period">Período (años)</label>
+        <input type="number" id="period" name="period" min="1" max="50" placeholder="5" required />
+      </div>
+      <div class="form-group">
+        <label for="amount">Monto inicial (USD)</label>
+        <input type="number" id="amount" name="amount" min="0" step="0.01" placeholder="1000" required />
+      </div>
+      <button type="submit">Calcular</button>
+    </form>
+  </section>
+
+  <!-- Results section (hidden by default) -->
+  <section id="results">
+    <h2>Resultados</h2>
+    <p>Interés anual promedio estimado: <span id="avg-return">0%</span></p>
+    <p>Valor final estimado: <span id="final-value">$0.00</span></p>
+    <!-- Contenedor para el gráfico SVG generado dinámicamente -->
+    <svg id="resultChart" width="100%" height="350"></svg>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Mini‑App Financiera. Desarrollado como prototipo para fines educativos.</p>
+  </footer>
+
+  <!-- Custom script -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

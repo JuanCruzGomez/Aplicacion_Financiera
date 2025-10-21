@@ -1,0 +1,224 @@
+:root {
+  /* Paleta de colores inspirada en la identidad visual proporcionada */
+  --color-dark: #050a26;
+  --color-blue: #0b7abf;
+  --color-light-blue: #29cdf2;
+  --color-gold: #f2ae2e;
+  --color-orange: #d96c0d;
+  --color-white: #ffffff;
+  /* Tipografías (Google Fonts) */
+  --font-title: 'Anton', sans-serif;
+  --font-subtitle: 'Montserrat', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+section {
+  padding: 60px 20px;
+}
+
+/* Hero */
+#hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-blue) 80%);
+  color: var(--color-white);
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+#hero .left {
+  flex: 1 1 300px;
+  max-width: 600px;
+}
+
+#hero .left h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--color-light-blue);
+  line-height: 1.2;
+}
+
+#hero .left .subtitle {
+  font-family: var(--font-subtitle);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--color-gold);
+  margin-top: 20px;
+  max-width: 90%;
+}
+
+#hero .right {
+  flex: 1 1 250px;
+  text-align: center;
+}
+
+#hero .right .logo {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+}
+
+/* Calculator */
+#calculator {
+  background-color: var(--color-blue);
+  border-top: 4px solid var(--color-light-blue);
+  border-bottom: 4px solid var(--color-light-blue);
+  text-align: center;
+}
+
+#calculator h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--color-gold);
+  margin-bottom: 20px;
+}
+
+#calculator form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-end;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#calculator .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#calculator label {
+  font-family: var(--font-subtitle);
+  text-transform: lowercase;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--color-white);
+}
+
+#calculator input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--color-light-blue);
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  width: 200px;
+  transition: border-color 0.3s ease;
+}
+
+#calculator input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+#calculator button {
+  padding: 12px 25px;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--color-gold);
+  color: var(--color-dark);
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 32px;
+}
+
+#calculator button:hover {
+  background-color: var(--color-orange);
+}
+
+/* Results */
+#results {
+  background-color: var(--color-dark);
+  border-top: 4px solid var(--color-blue);
+  display: none;
+  text-align: center;
+}
+
+#results h2 {
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  color: var(--color-gold);
+  margin-bottom: 20px;
+}
+
+#results p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-light-blue);
+  margin: 10px 0;
+}
+
+#results span {
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+/* Contenedor del gráfico (SVG) */
+#results svg {
+  max-width: 90%;
+  height: 350px;
+  margin: 30px auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Footer */
+footer {
+  background-color: var(--color-dark);
+  padding: 20px;
+  text-align: center;
+  font-family: var(--font-subtitle);
+  font-size: 0.85rem;
+  color: var(--color-light-blue);
+  border-top: 1px solid var(--color-blue);
+}
+
+footer a {
+  color: var(--color-gold);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: var(--color-orange);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  #calculator form {
+    flex-direction: column;
+    align-items: center;
+  }
+  #calculator .form-group {
+    width: 100%;
+    max-width: 300px;
+  }
+  #calculator input {
+    width: 100%;
+  }
+  #calculator button {
+    width: 100%;
+  }
+}
